@@ -18,7 +18,7 @@ DCMIL/
 
 ## 环境
 
-建议在 Windows PowerShell 中使用 Python 3.9 和已有的 `pytorch` Conda 环境。`requirements.txt` 记录本项目实际使用过的包版本；GPU 训练前请安装与本机 CUDA 驱动匹配的 PyTorch。下面的安装命令不会下载预提取特征。
+建议在 Windows PowerShell 中使用 Python 3.9 和已有的 `pytorch` Conda 环境。`requirements.txt` 记录本项目实际使用过的包版本；GPU 训练前请安装与本机 CUDA 驱动匹配的 PyTorch。
 
 ```powershell
 conda activate pytorch
