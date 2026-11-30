@@ -1,0 +1,14 @@
+# Verified package versions from the project's pytorch conda environment (Python 3.9).
+# Install a CUDA-compatible PyTorch build first when GPU training is needed.
+torch==2.3.0
+torchvision==0.18.0
+timm==1.0.19
+torchmetrics==1.1.0
+wandb==0.15.8
+h5py==3.7.0
+PyYAML==6.0.1
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.0.2
+einops==0.4.1
+Pillow==9.5.0

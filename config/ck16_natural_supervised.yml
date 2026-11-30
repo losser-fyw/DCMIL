@@ -1,0 +1,17 @@
+# Camelyon16 (CK16): ResNet18 natural-supervised features, 512 dimensions.
+train_epoch: 100          # Number of training epochs; original comparison setting.
+warmup_epoch: 0           # No learning-rate warmup.
+wd: 0.00001               # AdamW weight decay.
+lr: 0.0002                # Also pass --lr 0.0002; the training CLI overrides this value.
+min_lr: 0                 # Final cosine learning rate.
+dataset: camelyon         # Selects splits/camelyon/split_<seed>.json.
+B: 1                      # One WSI Bag per forward pass.
+n_class: 2                # Normal versus tumor.
+data_dir: 'data/ck16'     # Directory containing patch_feats_pretrain_natural_supervised.h5.
+n_worker: 0               # HDF5 is loaded eagerly; avoid duplicate worker memory on Windows.
+pin_memory: false
+n_shot: -1                # Use all slides in the supplied split.
+backbone: 'Resnet18'
+pretrain: 'natural_supervised'
+D_feat: 512               # Patch feature width before shared reduction.
+D_inner: 256              # Shared reduction and branch Adapter width.

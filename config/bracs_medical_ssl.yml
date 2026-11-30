@@ -1,0 +1,17 @@
+# BRACS: medical SSL ViT-S/16 features, 384 dimensions.
+train_epoch: 100
+warmup_epoch: 0
+wd: 0.00001
+lr: 0.0001                # Also pass --lr 0.0001; the training CLI overrides this value.
+min_lr: 0
+dataset: bracs            # Selects dataset_csv/bracs.csv train/val/test assignment.
+B: 1                      # One WSI Bag per forward pass.
+n_class: 3                # Seven source labels are mapped into three classes.
+data_dir: 'data/bracs'    # Directory containing patch_feats_pretrain_medical_ssl.h5.
+n_worker: 0               # Avoid duplicate eager HDF5 data on Windows.
+pin_memory: false
+n_shot: -1
+backbone: 'ViT-S/16'
+pretrain: 'medical_ssl'
+D_feat: 384               # Patch feature width before shared reduction.
+D_inner: 128              # Shared reduction and branch Adapter width.

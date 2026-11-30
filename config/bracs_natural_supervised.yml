@@ -1,0 +1,17 @@
+# BRACS: ResNet18 natural-supervised features, 512 dimensions.
+train_epoch: 100
+warmup_epoch: 0
+wd: 0.00001
+lr: 0.0002                # Also pass --lr 0.0002; the training CLI overrides this value.
+min_lr: 0
+dataset: bracs            # Selects dataset_csv/bracs.csv train/val/test assignment.
+B: 1                      # One WSI Bag per forward pass.
+n_class: 3                # Seven source labels are mapped into three classes.
+data_dir: 'data/bracs'    # Directory containing patch_feats_pretrain_natural_supervised.h5.
+n_worker: 0               # Avoid duplicate eager HDF5 data on Windows.
+pin_memory: false
+n_shot: -1
+backbone: 'Resnet18'
+pretrain: 'natural_supervised'
+D_feat: 512               # Patch feature width before shared reduction.
+D_inner: 256              # Shared reduction and branch Adapter width.
